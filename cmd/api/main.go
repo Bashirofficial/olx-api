@@ -6,20 +6,14 @@ import (
 	"time"
 
 	"github.com/Bashirofficial/olx-api/internal/config"
+	"github.com/Bashirofficial/olx-api/internal/handlers"
 )
 
 func main() {
 	cfg := config.MustLoad()
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
-
-		// Order of Header and WriteHeader matters. WriteHeader must be called before writing the body.
-		// Once Header is flushed or written, it cannot be modified. So, set the header first, then call WriteHeader, and finally write the body.
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"status":"OK"}`)) // Normal string converts to []byte automatically
-	})
+	mux.HandleFunc("GET /healthz", handlers.Health)
 
 	srv := http.Server{
 		Addr:         ":" + cfg.Port,
